@@ -1,1 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas • Friends</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="hearts-layer" class="hearts-layer" aria-hidden="true"></div>
 
+  <main class="card">
+    <div class="badge">🎄 Christmas Edition • مع صحابي</div>
+    <div class="cake-emoji" aria-hidden="true">🎁</div>
+    <h1 class="happy-title" dir="ltr">Merry Christmas!</h1>
+    <div class="name-title">أحلى شلة ❄️</div>
+    <p class="subtitle">5 صفحات ذكريات، رسالة، وأغنية لينا الكل</p>
+    <button type="button" class="open-btn" onclick="openBook()">افتح الهدية</button>
+  </main>
+
+  <section id="book-overlay" class="book-overlay" aria-hidden="true">
+    <div class="book-shell">
+      <div class="book-topbar">
+        <span id="page-indicator" class="page-pill">1 of 5</span>
+        <button type="button" class="icon-close" onclick="closeBook()">✕</button>
+      </div>
+
+      <div class="book-page active">
+        <div class="envelope-card">
+          <div class="wax-seal">💌</div>
+          <h2 class="serif-title">Happy Holidays</h2>
+          <p class="muted-text">اضغط باش تقلّب الصفحات</p>
+          <button type="button" class="open-btn" onclick="nextPage()">ابدأ</button>
+        </div>
+      </div>
+
+      <div class="book-page">
+        <div class="ribbon-top">🎀</div>
+        <figure class="polaroid">
+          <img src="WhatsApp%20Image%202026-12-29%20at%207.04.05%20PM.jpeg" alt="صورة 1" />
+          <figcaption>أحلى لمة ✨</figcaption>
+        </figure>
+      </div>
+
+      <div class="book-page">
+        <div class="collage-stack">
+          <figure class="polaroid tilt-left">
+            <img src="WhatsApp%20Image%202026-12-29%20at%206.56.31%20PM.jpeg" alt="صورة 2" />
+            <figcaption>ذكريات ما تتنساش</figcaption>
+          </figure>
+          <figure class="polaroid tilt-right">
+            <img src="WhatsApp%20Image%202026-12-29%20at%206.56.35%20PM%20(1).jpeg" alt="صورة 3" />
+            <figcaption>ديما كيف كيف</figcaption>
+          </figure>
+          <figure class="polaroid tilt-left">
+            <img src="WhatsApp%20Image%202026-12-29%20at%206.56.35%20PM.jpeg" alt="صورة 4" />
+            <figcaption>لأحلى صحاب</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="book-page">
+        <div class="letter-sheet">
+          <div class="ribbon-top">🎄</div>
+          <h2 class="letter-heading">MERRY CHRISTMAS</h2>
+          <p class="letter-body">
+            يعطيكم الصحة على كل لحظة ضحكة ولمة. إن شاء الله عامكم مليان خير ونجاح وفرحة.
+          </p>
+        </div>
+      </div>
+
+      <div class="book-page">
+        <div class="music-card">
+          <figure class="polaroid">
+            <img src="WhatsApp%20Image%202026-12-29%20at%207.04.05%20PM.jpeg" alt="غلاف الأغنية" />
+            <figcaption>CLICK HERE TO LISTEN TO MUSIC</figcaption>
+          </figure>
+          <div class="progress-bar"><span></span></div>
+          <div class="music-controls">
+            <button type="button" class="ctrl-btn" onclick="prevPage()">⏮</button>
+            <a class="play-link" href="https://youtu.be/z9CEIcmWmtA?si=3SdSI-VWIGd8iJfK" target="_blank" rel="noopener">▶</a>
+            <button type="button" class="ctrl-btn" onclick="nextPage()">⏭</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-nav">
+        <button type="button" class="nav-btn" onclick="prevPage()">السابق</button>
+        <button type="button" class="open-btn" onclick="nextPage()">التالي</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let currentPage = 0;
+    const pages = () => Array.from(document.querySelectorAll(".book-page"));
+
+    function renderPage() {
+      const list = pages();
+      list.forEach((p, idx) => p.classList.toggle("active", idx === currentPage));
+      document.getElementById("page-indicator").textContent = `${currentPage + 1} of ${list.length}`;
+    }
+
+    function openBook() {
+      currentPage = 0;
+      renderPage();
+      const overlay = document.getElementById("book-overlay");
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      burstHearts(14);
+    }
+
+    function closeBook() {
+      const overlay = document.getElementById("book-overlay");
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+    }
+
+    function nextPage() {
+      const list = pages();
+      currentPage = (currentPage + 1) % list.length;
+      renderPage();
+      burstHearts(6);
+    }
+
+    function prevPage() {
+      const list = pages();
+      currentPage = (currentPage - 1 + list.length) % list.length;
+      renderPage();
+    }
+
+    function spawnHeart() {
+      const layer = document.getElementById("hearts-layer");
+      const icons = ["❄️", "✨", "❤️", "🎄"];
+      const el = document.createElement("span");
+      el.className = "floating-heart";
+      el.textContent = icons[Math.floor(Math.random() * icons.length)];
+      el.style.left = Math.random() * 96 + "%";
+      el.style.fontSize = 1.1 + Math.random() * 1.1 + "rem";
+      el.style.animationDuration = 4.2 + Math.random() * 2.5 + "s";
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 7000);
+    }
+
+    function burstHearts(count) {
+      for (let i = 0; i < count; i++) setTimeout(spawnHeart, i * 90);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      burstHearts(8);
+      setInterval(spawnHeart, 1300);
+    });
+  </script>
+</body>
+</html>
